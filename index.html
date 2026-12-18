@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amazon ACoS Calculator and Guide: What It Is and How to Lower It</title>
+<meta name="description" content="Free Amazon ACoS, ROAS and break-even ACoS calculator, plus a plain guide on what ACoS means, what a good ACoS is and 8 ways to reduce it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10201f;--paper:#f4f7f5;--card:#fff;--line:#d5dfdb;--teal:#0d6e66;--teal-d:#084f49;--amber:#e8a317;--red:#b3361f;--green:#17794a;--muted:#55645f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.65}
+h1,h2,h3,.sans,label,button,nav{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
+a{color:var(--teal-d);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{background:var(--ink);color:#fff}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;gap:12px;flex-wrap:wrap}
+header.top strong{font-size:20px;letter-spacing:.2px}
+header.top nav a{color:#cfe3de;margin-left:18px;font-size:15px;text-decoration:none}
+header.top nav a:hover{color:#fff;text-decoration:underline}
+.hero{background:var(--ink);color:#fff;padding:36px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:0 0 16px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:#cfe3de;margin:0 0 14px;max-width:46ch}
+.hero .links a{color:#fff}
+.hero-btn{display:inline-block;margin-top:10px;background:var(--amber);color:var(--ink);text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;padding:14px 22px;border-radius:4px}
+.hero-btn:hover{background:#f2b83d}
+.calc{background:var(--card);color:var(--ink);border-radius:6px;padding:26px;border-top:6px solid var(--amber)}
+.calc h2{margin:0 0 4px;font-size:22px}
+.calc .sub{margin:0 0 16px;color:var(--muted);font-size:15px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}
+.field input{width:100%;padding:11px 12px;font-size:17px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+.field small{color:var(--muted);font-size:13.5px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btns{display:flex;gap:10px;margin-top:6px}
+button{font-size:16px;font-weight:700;padding:12px 20px;border-radius:4px;border:0;cursor:pointer}
+.go{background:var(--teal);color:#fff;flex:1}
+.go:hover{background:var(--teal-d)}
+.reset{background:#e6ece9;color:var(--ink)}
+#out{margin-top:18px;display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--paper);padding:10px;border-radius:4px}
+.stat b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:24px}
+.stat span{font-size:13px;color:var(--muted)}
+.verdict{margin-top:12px;padding:12px 14px;border-radius:4px;font-size:16px;font-family:"Bricolage Grotesque",sans-serif;font-weight:500}
+.verdict.ok{background:#e1f3e9;color:var(--green)}
+.verdict.bad{background:#f9e5e0;color:var(--red)}
+.verdict.mid{background:#fdf1d4;color:#7a5400}
+.cta-mini{margin-top:14px;font-size:15px;font-family:"Bricolage Grotesque",sans-serif}
+main section{padding:52px 0 8px}
+main h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 14px;letter-spacing:-.015em}
+main h3{font-size:20px;margin:26px 0 6px}
+.narrow{max-width:700px}
+.formula{background:var(--ink);color:#fff;border-radius:6px;padding:18px 22px;margin:18px 0;font-family:"Bricolage Grotesque",sans-serif;font-size:18px;display:grid;gap:8px}
+.formula span{color:var(--amber)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px;background:var(--card)}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#e6ece9;font-family:"Bricolage Grotesque",sans-serif}
+.scroll{overflow-x:auto}
+.tips{counter-reset:t;list-style:none;padding:0;margin:20px 0}
+.tips li{counter-increment:t;position:relative;padding:0 0 22px 56px}
+.tips li::before{content:counter(t);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tips b{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;display:block}
+details{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:18px}
+details p{margin:10px 0 0}
+.band{background:var(--teal-d);color:#fff;margin-top:56px;padding:48px 0}
+.band-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+.band h2{color:#fff;margin:0 0 10px}
+.band p{color:#d4e9e5;margin:0}
+.band .btn{display:block;background:var(--amber);color:var(--ink);text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;padding:14px 18px;border-radius:4px;margin-bottom:10px;text-align:center}
+.band .btn.alt{background:transparent;color:#fff;border:2px solid #fff}
+footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
+@media(max-width:820px){.hero-grid,.band-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<strong>Amazon ACoS Calculator</strong>
+<nav><a href="#guide">Guide</a><a href="#reduce">Lower your ACoS</a><a href="#faq">FAQ</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<h1>Is your Amazon advertising making money?</h1>
+<p>Enter your ad spend and ad sales to see your ACoS and ROAS. Add your profit margin to find out if you are above or below break-even.</p>
+<p class="links">Setting bids rather than judging results? Try the <a href="https://amzdudes.com/amazon-cpc-calculator/">AMZDudes break-even CPC calculator</a>.</p>
+<a class="hero-btn" href="https://amzdudes.com/contact-us/">Get a free account audit</a>
+</div>
+<div class="calc" role="form" aria-label="ACoS calculator">
+<h2>ACoS, ROAS and break-even</h2>
+<p class="sub">Runs in your browser. Nothing is sent or stored.</p>
+<div class="row">
+<div class="field"><label for="s">Ad spend ($)</label><input id="s" type="number" min="0" step="any" inputmode="decimal" placeholder="250"></div>
+<div class="field"><label for="r">Ad sales ($)</label><input id="r" type="number" min="0" step="any" inputmode="decimal" placeholder="1000"></div>
+</div>
+<div class="field"><label for="m">Profit margin before ads (%)</label><input id="m" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="30"><small>Price minus product cost, Amazon fees and shipping, divided by price. This is your break-even ACoS.</small></div>
+<div class="btns"><button class="go" id="go" type="button">Calculate</button><button class="reset" id="rs" type="button">Clear</button></div>
+<div id="out" aria-live="polite"></div>
+</div>
+</div></div>
+
+<main class="wrap">
+<section id="guide" class="narrow">
+<h2>What is ACoS on Amazon?</h2>
+<p>ACoS stands for Advertising Cost of Sales. It is the share of your ad sales that you spent on the ads that produced them. A lower number means each dollar of ad sales costs you less to win.</p>
+<div class="formula"><div>ACoS = ad spend ÷ ad sales × 100</div><div>ROAS = ad sales ÷ ad spend</div><div>Break-even ACoS = profit margin before ads</div></div>
+<p>Take $250 of spend that produced $1,000 of sales. ACoS is 25% and ROAS is 4.00. Whether 25% is good depends on your margin. At a 30% margin you keep 5% of each ad sale. At a 20% margin you lose 5%.</p>
+
+<h3>ACoS and ROAS are two views of one number</h3>
+<p>ROAS is 1 ÷ ACoS. A 25% ACoS is a ROAS of 4. Amazon reports ACoS, while most other ad platforms report ROAS, so it helps to read both.</p>
+</section>
+
+<section class="narrow">
+<h2>What is a good ACoS?</h2>
+<p>There is no single good number. Your break-even ACoS sets the ceiling, and your goal for the campaign decides where you aim below it.</p>
+<div class="scroll"><table>
+<tr><th>Goal</th><th>ACoS target</th><th>Why</th></tr>
+<tr><td>Profit from ads</td><td>Below break-even</td><td>Every ad sale leaves money after costs.</td></tr>
+<tr><td>Launch and ranking</td><td>At or a little above break-even</td><td>You accept thin or negative returns to build sales history and organic rank.</td></tr>
+<tr><td>Brand defense</td><td>Often well below break-even</td><td>Your own brand terms convert well and should be cheap.</td></tr>
+</table></div>
+<p>Look at ACoS next to your organic sales. Ads that lose a little on the ad sale can still pay off if they lift organic rank and total sales.</p>
+</section>
+
+<section id="reduce" class="narrow">
+<h2>8 ways to reduce your ACoS</h2>
+<p>Work from the biggest leaks first. Steps 1 to 3 usually give the fastest result.</p>
+<ol class="tips">
+<li><b>Add negative keywords</b>Open the search term report, find terms that spent money with no sales, and add them as negatives. Start with irrelevant words and low-intent browsing terms.</li>
+<li><b>Lower bids on losing targets</b>For any keyword or ASIN with an ACoS above break-even after enough clicks, cut the bid. Pause it if it still does not sell.</li>
+<li><b>Know your break-even CPC</b>Your maximum profitable bid is your price × margin × conversion rate. Bidding above it loses money on average.</li>
+<li><b>Split campaigns by match type and intent</b>Keep exact, phrase and broad terms in separate campaigns, and keep branded terms apart from generic ones. This gives you control over budget and bids for each.</li>
+<li><b>Improve conversion rate</b>The same clicks cost the same, so more sales from them cuts ACoS. Fix the main image, title, bullets, price, reviews and A+ content before you add budget.</li>
+<li><b>Move winning search terms to exact match</b>When a term from an auto or broad campaign sells, create it as an exact keyword with its own bid.</li>
+<li><b>Use placement and dayparting data</b>Check top-of-search, rest-of-search and product pages. Raise bids where sales come cheaply and lower them where they do not.</li>
+<li><b>Fix the product before the ads</b>A high price, weak reviews or a stockout will keep ACoS high at any bid. Check stock and Buy Box status each week.</li>
+</ol>
+<p>If your ACoS is already above break-even, do not cut budget blindly. Remove wasted spend first, then lower bids on the weakest targets.</p>
+</section>
+
+<section id="faq" class="narrow">
+<h2>Common questions</h2>
+<details><summary>What is the difference between ACoS and TACoS?</summary><p>ACoS divides ad spend by ad sales only. TACoS divides ad spend by total sales, including organic. TACoS shows how much of your whole business advertising costs.</p></details>
+<details><summary>Why is my ACoS high on a new product?</summary><p>New listings have few reviews and no sales history, so conversion is low and clicks cost more. A higher ACoS during launch is common. Set a time limit and check that it falls as sales build.</p></details>
+<details><summary>Is a low ACoS always better?</summary><p>No. A very low ACoS can mean you bid too little and miss sales you could win profitably. The aim is profit and growth, not the lowest number.</p></details>
+<details><summary>Do I include organic sales in ACoS?</summary><p>No. ACoS only uses sales attributed to the ads. Use TACoS if you want to include organic sales.</p></details>
+</section>
+</main>
+
+<div class="band"><div class="wrap band-grid">
+<div>
+<h2>Want a team to fix your ad account?</h2>
+<p>AMZDudes is a full-service Amazon marketing agency. We audit campaign structure, match types, bids and negatives, and rebuild them around your actual margins.</p>
+</div>
+<div>
+<a class="btn" href="https://amzdudes.com/amazon-ppc-agency">See our Amazon PPC agency</a>
+<a class="btn alt" href="https://amzdudes.com/contact-us/">Book a free consultation</a>
+</div>
+</div></div>
+
+<footer><div class="wrap">Calculator and guide by <a href="https://amzdudes.com">AMZDudes</a>. Figures are estimates for planning, not financial advice.</div></footer>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function calc(){
+  var spend=parseFloat($("s").value),sales=parseFloat($("r").value),m=parseFloat($("m").value),out=$("out");
+  out.style.display="block";
+  if(!(spend>=0&&sales>0)){out.innerHTML='<div class="verdict bad">Enter your ad spend and your ad sales (above 0).</div>';return}
+  var acos=spend/sales*100,roas=spend>0?sales/spend:0;
+  var h='<div class="stats"><div class="stat"><b>'+acos.toFixed(1)+'%</b><span>ACoS</span></div><div class="stat"><b>'+roas.toFixed(2)+'</b><span>ROAS</span></div>';
+  if(m>=0){h+='<div class="stat"><b>'+m.toFixed(1)+'%</b><span>Break-even ACoS</span></div>'}
+  h+='</div>';
+  if(m>=0){
+    var profit=sales*(m/100)-spend;
+    var cls=acos<=m?"ok":"bad";
+    var msg;
+    if(acos<=m){msg="Profitable on ad sales. After ad spend you keep about $"+profit.toFixed(2)+" on $"+sales.toFixed(2)+" of sales."}
+    else{var cut=spend-sales*m/100;msg="Losing about $"+Math.abs(profit).toFixed(2)+" on these ad sales. To break even at the same sales, spend would need to fall by about $"+cut.toFixed(2)+"."}
+    h+='<div class="verdict '+cls+'">'+msg+'</div>';
+  }else{
+    h+='<div class="verdict mid">Add your profit margin to see whether this ACoS makes money.</div>';
+  }
+  h+='<p class="cta-mini">Next: <a href="#reduce">8 ways to lower ACoS</a>.</p>';
+  out.innerHTML=h;
+}
+$("go").addEventListener("click",calc);
+["s","r","m"].forEach(function(i){$(i).addEventListener("keydown",function(e){if(e.key==="Enter")calc()})});
+$("rs").addEventListener("click",function(){["s","r","m"].forEach(function(i){$(i).value=""});$("out").style.display="none";$("out").innerHTML=""});
+})();
+</script>
+</body>
+</html>
